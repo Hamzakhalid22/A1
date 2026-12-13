@@ -1,0 +1,63 @@
+name: Multi-Stage Lab Pipeline
+
+on:
+  push:
+    branches:
+        - main
+
+jobs:
+  starting-point:
+    name: Starting point
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start step
+        run: echo "Starting point completed"
+
+  stage-component-a:
+    name: Stage Component A
+    needs: starting-point
+    runs-on: ubuntu-latest
+    steps:
+      - name: Component A step
+        run: echo "Component A completed"
+
+  stage-component-b:
+    name: Stage Component B
+    needs: starting-point
+    runs-on: ubuntu-latest
+    steps:
+      - name: Component B step
+        run: echo "Component B completed"
+
+  stage-component-c:
+    name: Stage Component C
+    needs: starting-point
+    runs-on: ubuntu-latest
+    steps:
+      - name: Component C step
+        run: echo "Component C completed"
+
+  produce-artifacts:
+    name: Produce artifacts
+    needs: [stage-component-a, stage-component-b, stage-component-c]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Produce artifact
+        run: echo "Producing artifact"
+
+  deploy-application:
+    name: Deploy application
+    needs: produce-artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy step
+        run: echo "Deploying application..."
+
+  rolling-back:
+    name: Rolling back
+    needs: deploy-application
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rollback step
+        run: echo "Deployment failed - rolling back..."
